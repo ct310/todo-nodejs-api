@@ -27,6 +27,23 @@ app.use(bodyParser.json()); // 解析json数据格式
 app.use(bodyParser.urlencoded({extended: true})); // 解析form表单提交的数据application/x-www-form-urlencoded
 
 app.use(cors()); // 注入cors模块解决跨域
+
+app.get('/', (req, res) => {
+  res.send(`<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服务已启动</title>
+</head>
+<body>
+  <h1>后端接口服务已启动</h1>
+  <p>这是一个后端接口项目，接口前缀为 <code>/api</code></p>
+  <p>例如：<a href="/api/users/status">/api/users/status</a></p>
+</body>
+</html>`);
+});
+
 // initSocket(server)
 
 app.use('/', routes);
